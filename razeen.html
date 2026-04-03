@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mohammed Razeen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f2efe8; --text: #1a1a2e; --muted: #6b7280;
+      --border: #d4d0c8; --tag-bg: #e8e4dc; --tag-text: #4a4a5a;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.6; min-height: 100vh; }
+
+    nav { position: sticky; top: 0; z-index: 100; background: var(--bg); display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; }
+    .nav-logo { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--text); cursor: pointer; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { font-size: 15px; color: var(--muted); text-decoration: none; transition: color 0.2s; cursor: pointer; }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero { max-width: 760px; margin: 0 auto; padding: 80px 48px 100px; }
+    .hero-eyebrow { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+    .hero-name { font-family: var(--font-display); font-size: clamp(52px, 8vw, 80px); font-weight: 700; line-height: 1.05; color: var(--text); margin-bottom: 28px; }
+    .hero-bio { font-size: 17px; color: var(--muted); max-width: 540px; line-height: 1.75; }
+
+    .section { max-width: 760px; margin: 0 auto; padding: 0 48px 100px; }
+    .section-title { font-family: var(--font-display); font-size: 42px; font-weight: 700; color: var(--text); margin-bottom: 32px; }
+
+    .works-list { border-top: 1px solid var(--border); }
+    .work-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 28px 0; border-bottom: 1px solid var(--border); cursor: pointer; transition: opacity 0.2s; }
+    .work-item:hover { opacity: 0.65; }
+    .work-info { flex: 1; }
+    .work-name { font-size: 18px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+    .work-desc { font-size: 14px; color: var(--muted); }
+    .work-tags { display: flex; gap: 8px; flex-shrink: 0; margin-left: 24px; margin-top: 2px; }
+    .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 12px; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+
+    .contact-section { background: #ebe7df; border-top: 1px solid var(--border); padding: 80px 48px; min-height: calc(100vh - 62px); }
+    .contact-inner { max-width: 760px; margin: 0 auto; }
+    .contact-title { font-family: var(--font-display); font-size: 42px; font-weight: 700; color: var(--text); margin-bottom: 14px; }
+    .contact-sub { font-size: 15px; color: var(--muted); margin-bottom: 24px; }
+    .contact-email { font-size: 15px; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+    .about-content { font-size: 16px; color: var(--muted); line-height: 1.8; max-width: 580px; }
+
+    .ssrn-badge { display: inline-flex; align-items: center; background: #1a1a2e; color: #f2efe8; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; padding: 7px 16px; border-radius: 999px; margin-bottom: 36px; }
+
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); cursor: pointer; margin-bottom: 40px; transition: color 0.2s; background: none; border: none; padding: 0; font-family: var(--font-body); }
+    .back-btn:hover { color: var(--text); }
+    .back-btn::before { content: 'Back'; font-size: 14px; }
+
+    .detail-page .section { padding-top: 52px; }
+    .detail-header { margin-bottom: 48px; }
+    .detail-title { font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px); font-weight: 700; color: var(--text); line-height: 1.1; margin-bottom: 14px; }
+    .detail-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .detail-date { font-size: 14px; color: var(--muted); }
+    .detail-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .detail-subtitle { font-size: 17px; color: var(--muted); line-height: 1.75; max-width: 580px; }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 40px; }
+
+    /* Script-style content */
+    .script-body { max-width: 620px; }
+    .script-body h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--text); margin: 36px 0 14px; }
+    .script-body p { font-size: 15px; color: var(--muted); line-height: 1.85; margin-bottom: 10px; }
+    .script-body ul { list-style: none; padding: 0; margin: 8px 0 16px 0; }
+    .script-body ul li { font-size: 15px; color: var(--muted); line-height: 1.7; padding: 3px 0 3px 20px; position: relative; }
+    .script-body ul li::before { content: '*'; position: absolute; left: 0; color: var(--border); }
+    .script-line { font-size: 15px; color: var(--muted); line-height: 2; display: block; }
+
+    /* Research paper body */
+    .paper-body { max-width: 620px; }
+    .paper-body h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--text); margin: 36px 0 14px; }
+    .paper-body p { font-size: 15px; color: var(--muted); line-height: 1.9; margin-bottom: 16px; }
+
+    .page { display: none; }
+    .page.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 640px) {
+      nav { padding: 16px 20px; }
+      .nav-links { gap: 20px; }
+      .hero, .section { padding-left: 20px; padding-right: 20px; }
+      .hero { padding-bottom: 60px; }
+      .work-item { flex-direction: column; gap: 12px; }
+      .work-tags { margin-left: 0; }
+      .contact-section { padding: 60px 20px; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo" onclick="showPage('home')">MR</span>
+    <ul class="nav-links">
+      <li><a onclick="showPage('about')">About</a></li>
+      <li><a onclick="showPage('works')">Works</a></li>
+      <li><a onclick="showPage('contact')">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME -->
+  <div id="page-home" class="page active">
+    <div class="hero">
+      <p class="hero-eyebrow">Hi, I'm</p>
+      <h1 class="hero-name">Mohammed Razeen</h1>
+      <p class="hero-bio">A creative builder driven by curiosity and digital behavior research, turning insights into meaningful experiences.</p>
+    </div>
+    <div class="section">
+      <h2 class="section-title">Works</h2>
+      <div class="works-list">
+        <div class="work-item" onclick="showPage('work-4')">
+          <div class="work-info">
+            <div class="work-name">The Industrialization of Emotion</div>
+            <div class="work-desc">A research paper published on SSRN examining how algorithmic systems restructure emotional experience, authenticity, and attention at scale.</div>
+          </div>
+          <div class="work-tags"><span class="tag">Research</span><span class="tag">Psychology</span><span class="tag">SSRN</span></div>
+        </div>
+        <div class="work-item" onclick="showPage('work-1')">
+          <div class="work-info">
+            <div class="work-name">How the Internet Amplifies Collective Imagination</div>
+            <div class="work-desc">The internet is not primarily an information network. It is an emotional marketplace built on top of something much older: collective imagination.</div>
+          </div>
+          <div class="work-tags"><span class="tag">Writing</span><span class="tag">Research</span></div>
+        </div>
+        <div class="work-item" onclick="showPage('work-2')">
+          <div class="work-info">
+            <div class="work-name">What Learning Looked Like Before We Named It</div>
+            <div class="work-desc">A simple model of how humans truly learn - rooted in consequence, emotion, and survival.</div>
+          </div>
+          <div class="work-tags"><span class="tag">Writing</span><span class="tag">Psychology</span></div>
+        </div>
+        <div class="work-item" onclick="showPage('work-3')">
+          <div class="work-info">
+            <div class="work-name">Arenas Exist So Status Can Be Seen</div>
+            <div class="work-desc">Sports aren't really about winning the game. They're about winning status.</div>
+          </div>
+          <div class="work-tags"><span class="tag">Writing</span><span class="tag">Culture</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="page-about" class="page">
+    <div class="hero">
+      <h1 class="hero-name">About</h1>
+    </div>
+    <div class="section" style="padding-top:0">
+      <p class="about-content">
+        Hi, I'm Mohammed Razeen - a creative builder driven by curiosity and digital behavior research, turning insights into meaningful experiences.<br><br>
+        I work at the intersection of ideas and execution - writing, researching, and building things that make people think. When I'm not creating, I'm reading, observing, or finding patterns in how people behave online.
+      </p>
+    </div>
+  </div>
+
+  <!-- WORKS LIST -->
+  <div id="page-works" class="page">
+    <div class="section" style="padding-top:60px">
+      <h2 class="section-title">Works</h2>
+      <div class="works-list">
+        <div class="work-item" onclick="showPage('work-4')">
+          <div class="work-info">
+            <div class="work-name">The Industrialization of Emotion</div>
+            <div class="work-desc">A research paper published on SSRN examining how algorithmic systems restructure emotional experience, authenticity, and attention at scale.</div>
+          </div>
+          <div class="work-tags"><span class="tag">Research</span><span class="tag">Psychology</span><span class="tag">SSRN</span></div>
+        </div>
+        <div class="work-item" onclick="showPage('work-1')">
+          <div class="work-info">
+            <div class="work-name">How the Internet Amplifies Collective Imagination</div>
+            <div class="work-desc">The internet is not primarily an information network. It is an emotional marketplace built on top of something much older: collective imagination.</div>
+          </div>
+          <div class="work-tags"><span class="tag">Writing</span><span class="tag">Research</span></div>
+        </div>
+        <div class="work-item" onclick="showPage('work-2')">
+          <div class="work-info">
+            <div class="work-name">What Learning Looked Like Before We Named It</div>
+            <div class="work-desc">A simple model of how humans truly learn - rooted in consequence, emotion, and survival.</div>
+          </div>
+          <div class="work-tags"><span class="tag">Writing</span><span class="tag">Psychology</span></div>
+        </div>
+        <div class="work-item" onclick="showPage('work-3')">
+          <div class="work-info">
+            <div class="work-name">Arenas Exist So Status Can Be Seen</div>
+            <div class="work-desc">Sports aren't really about winning the game. They're about winning status.</div>
+          </div>
+          <div class="work-tags"><span class="tag">Writing</span><span class="tag">Culture</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="page-contact" class="page">
+    <div class="contact-section">
+      <div class="contact-inner">
+        <h2 class="contact-title">Get in touch</h2>
+        <p class="contact-sub">Have something in mind? I'd love to hear from you.</p>
+        <a href="mailto:razeen6718@gmail.com" class="contact-email">razeen6718@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORK 4 DETAIL: The Industrialization of Emotion -->
+  <div id="page-work-4" class="page detail-page">
+    <div class="section">
+      <button class="back-btn" onclick="showPage('works')"></button>
+      <div class="detail-header">
+        <div class="detail-meta">
+          <span class="detail-date">2026</span>
+          <div class="detail-tags"><span class="tag">Research</span><span class="tag">Psychology</span><span class="tag">SSRN</span></div>
+        </div>
+        <h1 class="detail-title">The Industrialization of Emotion</h1>
+        <p class="detail-subtitle">Algorithmic Stimulation and the Reshaping of Human Experience</p>
+      </div>
+      <div class="ssrn-badge">Published on SSRN &nbsp;·&nbsp; Social Science Research Network</div>
+      <div class="paper-body">
+        <h3>Abstract</h3>
+        <p>The rise of internet-based platforms has fundamentally altered how humans experience emotion, attention, and social interaction. This paper argues that digital systems industrialize emotional experience by delivering continuous, algorithmically optimized stimuli designed to maximize engagement. Unlike traditional emotional experiences rooted in lived reality, digitally induced emotions are detached from direct consequence and are often repetitive, amplified, and externally driven.</p>
+        <p>As a result, emotional responses become less authentic, motivation is increasingly shaped by high-frequency reward systems, and collective behavior is subtly aligned through shared exposure to similar content. Drawing from psychology, neuroscience, and media theory, this paper proposes that modern digital environments do not merely influence emotion but actively restructure how it is produced, experienced, and expressed.</p>
+
+        <h3>Introduction</h3>
+        <p>The internet has not only transformed communication but has fundamentally altered how emotion itself is generated, experienced, and distributed. In pre-digital environments, emotional experiences were largely tied to direct events, physical interactions, and personal consequences. In contrast, modern digital systems produce emotion continuously, at scale, and with increasing intensity.</p>
+        <p>This shift represents more than a cultural change it reflects the emergence of a system in which emotional experience is no longer scarce or situational, but abundant, engineered, and optimized. Platforms driven by engagement-based algorithms selectively amplify stimuli that provoke strong emotional responses, creating an environment where feeling is constantly triggered rather than naturally arising.</p>
+        <p>This paper argues that such systems effectively industrialize emotion. Through mechanisms such as algorithmic amplification, variable reward structures, and continuous exposure to high-intensity content, digital platforms reshape authenticity, alter motivational systems, and align individual behavior with collective digital patterns.</p>
+
+        <h3>Authenticity Under Conditions of Visibility</h3>
+        <p>Authenticity in human interaction has traditionally depended on context, presence, and constraint. In physical environments, social behavior is shaped by immediate feedback, limited audiences, and situational nuance. Digital environments remove many of these constraints, replacing them with persistent visibility and performance-driven incentives.</p>
+        <p>Drawing from Goffman's concept of performative identity, individuals have always managed impressions in social settings. However, digital platforms intensify this process by introducing metrics such as likes, shares, and views as quantifiable indicators of social value. As a result, expression becomes increasingly optimized for visibility rather than sincerity.</p>
+        <p>This shift creates a structural pressure toward inauthenticity. When emotional expression is rewarded based on engagement, individuals are incentivized to amplify, simplify, or exaggerate feelings to align with what performs well. Over time, this leads to a divergence between internally experienced emotion and externally expressed behavior.</p>
+        <p>In this sense, the industrialization of emotion is not only about the production of emotional stimuli but also about the standardization of emotional expression. Authenticity is gradually displaced by performative consistency, where individuals adapt their emotional output to match the expectations of the digital environment.</p>
+
+        <h3>Artificial Emotional Stimulation and Detachment from Lived Experience</h3>
+        <p>In pre-digital environments, emotional experiences were typically linked to direct events, physical interactions, and meaningful consequences. Emotions emerged as responses to lived reality, often carrying context, duration, and personal significance.</p>
+        <p>Digital environments disrupt this relationship by introducing continuous streams of emotionally charged stimuli designed to capture and retain attention. Short-form videos, curated imagery, and algorithmically selected content are engineered to evoke immediate emotional reactions humor, outrage, empathy, or desire without requiring real-world involvement.</p>
+        <p>While these responses are subjectively real, they are structurally detached from lived experience. Emotional reactions occur without corresponding action, responsibility, or consequence. This creates a passive emotional cycle in which individuals repeatedly feel without acting, consuming emotional experiences rather than generating them through life events.</p>
+        <p>Over time, this pattern alters the function of emotion itself. Instead of serving as signals that guide behavior and decision-making, emotions become consumable outputs delivered by external systems. This shift reduces the connection between emotional experience and personal agency, weakening the role of emotion as a driver of meaningful action.</p>
+
+        <h3>Emotional Devaluation Through Oversupply</h3>
+        <p>In traditional environments, emotional experiences were relatively scarce and closely tied to meaningful events. Moments of joy, conflict, or novelty were limited by time, context, and lived circumstances, which contributed to their perceived intensity and value.</p>
+        <p>Digital systems fundamentally alter this dynamic by producing an effectively unlimited supply of emotionally stimulating content. Through continuous exposure to humor, outrage, novelty, and validation, individuals encounter emotional triggers at a frequency that far exceeds natural human conditions.</p>
+        <p>From an economic perspective, this represents a shift from scarcity to abundance. When emotional stimuli become abundant, their subjective value diminishes. Repeated exposure reduces sensitivity, requiring increasingly intense or novel stimuli to produce the same emotional response. This process can be understood as emotional inflation, where the baseline for stimulation rises while the impact of each individual experience declines.</p>
+        <p>This inflationary effect has several behavioral consequences. Individuals may find ordinary experiences less engaging, develop lower tolerance for low-stimulation environments, and increasingly depend on high-frequency digital input to maintain emotional engagement. As a result, everyday life can feel comparatively muted, not because it lacks meaning, but because perception has been recalibrated by constant overstimulation.</p>
+
+        <h3>Dopamine Regulation and Escalating Stimulation Thresholds</h3>
+        <p>Digital platforms operate on reward mechanisms that closely resemble variable reinforcement systems studied in behavioral psychology. Notifications, likes, and short-form content deliver intermittent and unpredictable rewards, which are known to produce strong behavioral conditioning.</p>
+        <p>Each interaction whether receiving social validation or encountering novel content can trigger dopamine release, reinforcing the behavior that led to it. Unlike consistent reward systems, variable rewards create anticipation and compulsive engagement, encouraging repeated checking, scrolling, and content consumption.</p>
+        <p>Over time, this repeated stimulation alters baseline reward sensitivity. As exposure to high-frequency, high-intensity stimuli increases, the threshold required to experience satisfaction also rises. Activities that provide slower or less intense rewards such as reading, studying, or in-person interaction may begin to feel comparatively unrewarding.</p>
+        <p>This shift produces a behavioral feedback loop. As users demand higher levels of stimulation to remain engaged, platforms respond by delivering increasingly rapid, novel, and emotionally intense content. In turn, creators adapt by producing material that is faster, more exaggerated, and more attention-grabbing.</p>
+
+        <h3>Algorithmic Amplification and the Escalation of Emotional Extremes</h3>
+        <p>Digital platforms rely on algorithmic systems designed to maximize user engagement. These systems prioritize content that captures attention, prolongs interaction, and encourages repeated use. In practice, this often means amplifying material that evokes strong emotional responses, such as outrage, humor, fear, or desire.</p>
+        <p>This creates a structural bias toward emotional intensity. Content that is subtle, nuanced, or emotionally moderate tends to generate less engagement and is therefore less likely to be widely distributed. In contrast, content that is exaggerated, provocative, or highly stimulating is more likely to be amplified, regardless of its accuracy or depth.</p>
+        <p>As a result, creators are incentivized to adapt. In order to remain visible within algorithmic systems, they must produce content that aligns with these engagement dynamics. This leads to a gradual escalation, where emotional expression becomes louder, faster, and more extreme over time.</p>
+        <p>Importantly, this process is not driven by individual intention alone but emerges from the interaction between users, creators, and algorithms. Users respond more strongly to high-intensity content, algorithms amplify it, and creators adjust accordingly, forming a self-reinforcing feedback loop.</p>
+
+        <h3>Collective Consciousness and Subconscious Behavioral Alignment</h3>
+        <p>Beyond individual psychological effects, digital environments contribute to the formation of a shared cognitive and emotional landscape. Through constant exposure to similar content, users encounter recurring patterns of humor, language, values, and emotional responses, creating a form of distributed collective consciousness.</p>
+        <p>Unlike traditional cultural transmission, which occurs gradually through institutions and direct interaction, digital platforms accelerate this process by delivering highly synchronized content to large populations simultaneously. Trends, reactions, and interpretations emerge and spread rapidly, creating a sense of shared experience among individuals who are physically disconnected.</p>
+        <p>This repeated exposure produces subtle but significant behavioral alignment. Individuals begin to internalize patterns of expression, often unconsciously adjusting their language, humor, emotional responses, and even opinions to align with what is commonly seen. This process is driven not by deliberate imitation but by mechanisms such as social mimicry, emotional contagion, and implicit learning.</p>
+
+        <h3>Cognitive Overload and the Fragmentation of Attention</h3>
+        <p>The rise of short-form, high-intensity digital content has significantly altered patterns of attention and information processing. Platforms increasingly favor rapid, visually stimulating, and continuously shifting content, often delivered in short bursts designed to capture immediate engagement.</p>
+        <p>This mode of consumption places constant demands on cognitive systems, requiring users to repeatedly shift focus, process new stimuli, and respond quickly. Over time, this can contribute to a form of cognitive overload, where sustained attention becomes more difficult and mental processing becomes more fragmented. This phenomenon is often informally referred to by younger audiences as "brainrot," a term used to describe the perceived decline in attention span and depth of thinking associated with excessive consumption of such content.</p>
+        <p>Rather than engaging deeply with a single idea, users are encouraged to consume large volumes of content in quick succession. This reduces opportunities for reflection, critical thinking, and long-form comprehension. As a result, information is often processed superficially and quickly replaced by the next stimulus.</p>
+
+        <h3>Conclusion</h3>
+        <p>The digital environment has transformed emotion from a private, human experience into a structured and scalable phenomenon shaped by systems of production, optimization, and distribution. Through algorithmic amplification, behavioral reinforcement, and continuous exposure, emotional expression is no longer solely personal but increasingly influenced by external digital forces.</p>
+        <p>This shift does not occur through direct control but through subtle and continuous interaction. Users adapt to platform dynamics, creators optimize for visibility, and algorithms reinforce patterns that maximize engagement. Together, these elements form a self-sustaining system that gradually reshapes how emotion is expressed, perceived, and valued.</p>
+        <p>As a result, emotional intensity is often prioritized over authenticity, speed over depth, and visibility over reflection. These changes extend beyond digital spaces, influencing communication patterns, attention spans, and social behavior in everyday life.</p>
+        <p>Understanding this process is essential, not only to critically engage with digital environments but also to recognize the extent to which individual experience is intertwined with system-driven influence. Emotional industrialization is not a temporary phenomenon but a defining characteristic of contemporary digital culture, with long-term implications for cognition, identity, and human interaction.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORK 1 DETAIL: How the Internet Amplifies Collective Imagination -->
+  <div id="page-work-1" class="page detail-page">
+    <div class="section">
+      <button class="back-btn" onclick="showPage('works')"></button>
+      <div class="detail-header">
+        <div class="detail-meta">
+          <span class="detail-date">2026</span>
+          <div class="detail-tags"><span class="tag">Writing</span><span class="tag">Research</span></div>
+        </div>
+        <h1 class="detail-title">How the Internet Amplifies Collective Imagination</h1>
+        <p class="detail-subtitle">The Internet as an Amplifier of Collective Imagination</p>
+      </div>
+      <div class="script-body">
+        <p>The internet is not primarily an information network.<br>
+        It is an emotional marketplace built on top of something much older:<br>
+        collective imagination.</p>
+        <p>Human societies have always run on shared beliefs.<br>
+        Money works because we agree it does.<br>
+        Status exists because we recognize it.<br>
+        Laws hold because enough people believe in them.</p>
+        <p>These are not physical facts.<br>
+        They are shared mental constructs.<br>
+        Society functions because enough people imagine the same things at the same time.</p>
+
+        <h3>What the Internet Actually Changed</h3>
+        <p>The internet didn't invent collective imagination.<br>
+        It amplified it.</p>
+        <p>For most of history, shared imagination moved slowly:</p>
+        <ul>
+          <li>through stories</li>
+          <li>rituals</li>
+          <li>institutions</li>
+          <li>physical proximity</li>
+        </ul>
+        <p>The internet removed those limits.<br>Now:</p>
+        <ul>
+          <li>ideas spread instantly</li>
+          <li>emotions synchronize globally</li>
+          <li>shared references update in real time</li>
+        </ul>
+        <p>What once took generations now takes days.</p>
+
+        <h3>The Internet as an Emotional Marketplace</h3>
+        <p>People don't engage with content because it's accurate, deep, or important.<br>
+        They engage because it makes them feel something.</p>
+        <p>Laughter.<br>Outrage.<br>Belonging.<br>Recognition.<br>Relief from boredom.</p>
+        <p>Content that reliably triggers emotion has demand.<br>
+        Right now, demand is constant.</p>
+
+        <h3>How Trends Form</h3>
+        <p>When a piece of content triggers a strong emotional response, it spreads.<br>
+        Not because it's original,<br>
+        but because it activates a familiar emotional pattern.</p>
+        <p>Others don't copy the content itself.<br>
+        They copy the effect.</p>
+        <p>A format emerges:</p>
+        <ul>
+          <li>a meme structure</li>
+          <li>a sound</li>
+          <li>a narrative rhythm</li>
+          <li>a visual pattern</li>
+        </ul>
+        <p>This format becomes a reference point.<br>
+        People stop reacting to the original idea.<br>
+        They react to variations of it.<br>
+        At this stage, the trend still has value.</p>
+
+        <h3>Why Trends Lose Value</h3>
+        <p>Eventually, the emotional response weakens.<br>
+        Not because the content is bad,<br>
+        but because it becomes predictable.</p>
+        <p>The brain anticipates the outcome.<br>
+        Surprise disappears.<br>
+        Attention drops.<br>
+        The market becomes oversupplied.</p>
+        <p>When emotion becomes predictable,<br>
+        it loses value.<br>
+        So attention moves on.</p>
+
+        <h3>From Institutions to Trends</h3>
+        <p>Traditional societies stabilized collective imagination through institutions:</p>
+        <ul>
+          <li>religion</li>
+          <li>culture</li>
+          <li>nation-states</li>
+          <li>long-standing narratives</li>
+        </ul>
+        <p>The internet stabilizes imagination through trends.<br>
+        Short-lived.<br>
+        Fast-moving.<br>
+        Emotionally intense.<br>
+        Not meant to last.<br>
+        Meant to circulate.<br>
+        This makes the system more dynamic and more volatile.</p>
+
+        <h3>What Corporations Understand</h3>
+        <p>Large companies don't chase trends because they're interesting.<br>
+        They chase them because attention is already there.</p>
+        <p>They attach products to:</p>
+        <ul>
+          <li>shared emotions</li>
+          <li>cultural references</li>
+          <li>moments of collective focus</li>
+        </ul>
+        <p>They don't create desire.<br>
+        They redirect it.<br>
+        This is efficient marketing, not creativity.</p>
+
+        <h3>What's Really Being Traded</h3>
+        <p>At the deepest level, the internet trades:</p>
+        <ul>
+          <li>attention</li>
+          <li>emotion</li>
+          <li>shared imagination</li>
+        </ul>
+        <p>Dopamine plays a role,<br>
+        but connection is the real currency.<br>
+        People aren't just passing time.<br>
+        They're synchronizing experience.</p>
+
+        <h3>Why the Internet Feels Overstimulating</h3>
+        <p>When collective imagination accelerates,<br>
+        attention fragments.</p>
+        <p>Instead of living inside a few shared stories,<br>
+        we jump between many.</p>
+        <p>Each one asks for:</p>
+        <ul>
+          <li>emotion</li>
+          <li>participation</li>
+          <li>recognition</li>
+        </ul>
+        <p>This isn't accidental.<br>
+        It's what happens when imagination scales faster than meaning can stabilize.</p>
+
+        <h3>The Model</h3>
+        <p>Society runs on shared imagination. The internet didn't change that it accelerated it beyond control.<br>
+        Everything else virality, trends, marketing follows from this.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORK 2 DETAIL: What Learning Looked Like Before We Named It -->
+  <div id="page-work-2" class="page detail-page">
+    <div class="section">
+      <button class="back-btn" onclick="showPage('works')"></button>
+      <div class="detail-header">
+        <div class="detail-meta">
+          <span class="detail-date">2026</span>
+          <div class="detail-tags"><span class="tag">Writing</span><span class="tag">Psychology</span></div>
+        </div>
+        <h1 class="detail-title">What Learning Looked Like Before We Named It</h1>
+        <p class="detail-subtitle">A Simple Model of How Humans Truly Learn</p>
+      </div>
+      <div class="script-body">
+        <h3>1. Learning originally evolved for survival</h3>
+        <p>Before schools, books, or theories:</p>
+        <ul>
+          <li>learning meant staying alive</li>
+          <li>attention was not optional</li>
+          <li>mistakes had immediate consequences</li>
+        </ul>
+        <p>Early humans learned by:</p>
+        <ul>
+          <li>reading the environment</li>
+          <li>noticing subtle changes</li>
+          <li>responding quickly</li>
+        </ul>
+        <p>Learning was necessary, not abstract.</p>
+
+        <h3>2. The brain learns fastest through consequence</h3>
+        <p>Human learning is wired around:</p>
+        <ul>
+          <li>feedback</li>
+          <li>adaptation</li>
+          <li>consequence</li>
+        </ul>
+        <p>If an action led to harm, the lesson was deep.<br>
+        If it led to survival, it was reinforced.</p>
+        <p>This kind of learning:</p>
+        <ul>
+          <li>changes behavior</li>
+          <li>reshapes perception</li>
+          <li>reorganizes the person</li>
+        </ul>
+
+        <h3>3. Emotion increases learning depth</h3>
+        <p>Learning becomes deeper when:</p>
+        <ul>
+          <li>emotion is involved</li>
+          <li>something is at stake</li>
+          <li>responsibility is real</li>
+        </ul>
+        <p>Pain, loss, love, and duty:</p>
+        <ul>
+          <li>sharpen attention</li>
+          <li>speed up adaptation</li>
+          <li>make learning memorable</li>
+        </ul>
+        <p>Emotion turns information into transformation.</p>
+
+        <h3>4. Presence enables deep learning</h3>
+        <p>When attention is fully engaged:</p>
+        <ul>
+          <li>learning becomes embodied</li>
+          <li>action and understanding merge</li>
+          <li>adaptation feels natural</li>
+        </ul>
+        <p>This state is now called "flow," but historically:</p>
+        <ul>
+          <li>it emerged from necessity</li>
+          <li>not from optimization or self-improvement</li>
+        </ul>
+        <p>Presence was required because survival demanded it.</p>
+
+        <h3>5. Stability changed how we learn</h3>
+        <p>As societies became stable:</p>
+        <ul>
+          <li>food and shelter were secured</li>
+          <li>knowledge could be stored and passed down</li>
+          <li>learning became structured and delayed</li>
+        </ul>
+        <p>This allowed:</p>
+        <ul>
+          <li>education systems</li>
+          <li>specialization</li>
+          <li>long-term planning</li>
+        </ul>
+        <p>But it reduced urgency.</p>
+
+        <h3>6. When survival is guaranteed, priorities shift</h3>
+        <p>When basic needs are met:</p>
+        <ul>
+          <li>attention moves away from survival</li>
+          <li>new forms of "stakes" emerge</li>
+        </ul>
+        <p>In modern societies, these often include:</p>
+        <ul>
+          <li>status</li>
+          <li>belonging</li>
+          <li>social position</li>
+          <li>future security</li>
+        </ul>
+        <p>People learn deeply where they feel social or emotional survival is at risk.</p>
+
+        <h3>7. Effort follows perceived necessity</h3>
+        <p>Humans do not learn most deeply where learning is available,<br>
+        but where learning feels necessary.</p>
+        <ul>
+          <li>If something feels optional - learning is shallow</li>
+          <li>If something feels necessary - learning is deep</li>
+        </ul>
+        <p>Priority determines attention.<br>
+        Attention determines learning depth.</p>
+
+        <h3>8. Modern learning is often detached from consequence</h3>
+        <p>Today:</p>
+        <ul>
+          <li>information is abundant</li>
+          <li>consequences are delayed or abstract</li>
+          <li>learning is mostly preparatory</li>
+        </ul>
+        <p>As a result:</p>
+        <ul>
+          <li>knowledge is consumed</li>
+          <li>but not always integrated</li>
+          <li>understanding increases, but transformation often doesn't</li>
+        </ul>
+        <p>Learning becomes informational rather than experiential.</p>
+
+        <h3>9. Deep learning happens through participation</h3>
+        <p>Reading, watching, and studying prepare the mind.<br>
+        But participation reshapes the person.</p>
+        <p>Deep learning comes from:</p>
+        <ul>
+          <li>acting</li>
+          <li>risking</li>
+          <li>deciding</li>
+          <li>receiving feedback from reality</li>
+        </ul>
+        <p>Life responds directly.<br>
+        And that response teaches.</p>
+
+        <h3>The Model in One Line</h3>
+        <p>Humans learn most deeply when learning is necessary, emotional, and tied to real consequences.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORK 3 DETAIL: Arenas Exist So Status Can Be Seen -->
+  <div id="page-work-3" class="page detail-page">
+    <div class="section">
+      <button class="back-btn" onclick="showPage('works')"></button>
+      <div class="detail-header">
+        <div class="detail-meta">
+          <span class="detail-date">2026</span>
+          <div class="detail-tags"><span class="tag">Writing</span><span class="tag">Culture</span></div>
+        </div>
+        <h1 class="detail-title">Arenas Exist So Status Can Be Seen</h1>
+        <p class="detail-subtitle">Sports aren't really about winning the game. They're about winning status.</p>
+      </div>
+      <div class="script-body">
+        <p>When people compete on a field, a court, or a pitch, they're not just chasing points on a scoreboard. They're answering a deeper question: Who ranks higher?</p>
+        <p>Who dominates.<br>
+        Who is respected.<br>
+        Who is seen.</p>
+        <p>That's why sports matter even when nothing material is at stake.</p>
+        <p>In older times, status was earned through physical confrontation - duels, battles, tests of strength. Modern society can't allow that, so we created a safer substitute. We turned conflict into rules. Violence into competition. War into games.</p>
+        <p>Football, basketball, volleyball - different costumes, same structure.<br>
+        Two sides.<br>
+        One winner.<br>
+        An audience watching.</p>
+        <p>The audience is important. Winning in private means little. Winning in front of others converts performance into status. That's why athletes are admired, followed, desired. High status has always attracted attention - especially romantic attention. This isn't mysterious; it's ancient.</p>
+        <p>That's also why rivalries feel so intense.</p>
+        <p>True rivals aren't enemies. They're mirrors. Each gives the other meaning. When athletes grow old, they don't remember every score. They remember who pushed them. Who made them better. Who stood across from them when it mattered.</p>
+        <p>Even at a smaller scale, the same logic applies.</p>
+        <p>High schoolers don't play basketball just for exercise. They play to be seen. To matter. To move up the social ladder. The body becomes a signal.</p>
+        <p>Sports strip things down to something raw and honest.<br>
+        No abstractions.<br>
+        No resumes.<br>
+        No explanations.<br>
+        Just action, resistance, and outcome.</p>
+        <p>That's why sports feel real.</p>
+        <p>They tap into something older than logic - a deep, inherited instinct to test ourselves against others and find our place in the hierarchy.</p>
+        <p>The game is just the surface.<br>
+        Status is the prize.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      document.getElementById('page-' + name).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+  </script>
+
+</body>
+</html>
